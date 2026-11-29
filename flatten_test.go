@@ -47,3 +47,12 @@ func TestFlatten_nonError(t *testing.T) {
 		t.Fatalf("bad: %#v", actual)
 	}
 }
+
+func TestFlattenTypedNilError(t *testing.T) {
+	var nilME *Error
+	outer := &Error{Errors: []error{nilME, errors.New("boom")}}
+	flat := Flatten(outer)
+	if got := len(flat.(*Error).Errors); got != 1 {
+		t.Fatalf("Flatten produced %d errors, want 1", got)
+	}
+}

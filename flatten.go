@@ -20,6 +20,9 @@ func Flatten(err error) error {
 func flatten(err error, flatErr *Error) {
 	switch err := err.(type) {
 	case *Error:
+		if err == nil {
+			return
+		}
 		for _, e := range err.Errors {
 			flatten(e, flatErr)
 		}
