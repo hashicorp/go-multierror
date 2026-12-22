@@ -37,3 +37,11 @@ func TestPrefix_NonError(t *testing.T) {
 		t.Fatalf("bad: %s", result)
 	}
 }
+
+func TestPrefix_TypedNilError(t *testing.T) {
+	var err *Error
+	result := Prefix(err, "bar")
+	if result != nil {
+		t.Fatalf("expected nil for typed nil *Error, got: %#v (%q)", result, result.Error())
+	}
+}

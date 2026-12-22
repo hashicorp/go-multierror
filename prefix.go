@@ -20,9 +20,11 @@ func Prefix(err error, prefix string) error {
 
 	switch err := err.(type) {
 	case *Error:
-		// Typed nils can reach here, so initialize if we are nil
+		// A typed nil *Error is "no error", just like a nil error
+		// interface, so preserve nil instead of returning an empty
+		// (but non-nil) *Error.
 		if err == nil {
-			err = new(Error)
+			return nil
 		}
 
 		// Wrap each of the errors
